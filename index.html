@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GlassForge Studio — Modern Glass UI Designer</title>
+  <meta name="description" content="Redesign any app idea with sleek, modern glassmorphism. Tune blur, tint, radius and layout, then export production-ready CSS." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="topbar glass">
+    <a class="brand" href="#"><span class="brand-mark">◆</span> GlassForge <em>Studio</em></a>
+    <nav>
+      <a href="#studio">Studio</a>
+      <a href="#templates">Templates</a>
+      <a href="#export">Export</a>
+    </nav>
+    <button id="themeToggle" class="pill-btn" type="button">☀ Light</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">REDESIGN · MODERNIZE · SHIP</p>
+      <h1>Turn any app idea into a <span class="grad">sleek glass interface.</span></h1>
+      <p class="sub">Pick a starting point, tune the glass until it feels expensive, then copy clean CSS for your own project. No design degree required.</p>
+      <div class="hero-actions">
+        <a class="primary" href="#studio">Start designing</a>
+        <button id="surpriseTop" class="ghost" type="button">✦ Surprise me</button>
+      </div>
+    </section>
+
+    <section id="studio" class="studio">
+      <aside class="panel glass" aria-label="Design controls">
+        <h2>Design controls</h2>
+
+        <label class="field">
+          <span>App name</span>
+          <input id="appName" type="text" value="Aurora Bank" maxlength="24" />
+        </label>
+
+        <div class="field">
+          <span>Template</span>
+          <div id="templates" class="chip-row" role="group" aria-label="Templates">
+            <button type="button" class="chip active" data-template="finance">Finance</button>
+            <button type="button" class="chip" data-template="health">Health</button>
+            <button type="button" class="chip" data-template="music">Music</button>
+            <button type="button" class="chip" data-template="travel">Travel</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span>Accent</span>
+          <div class="swatches" role="group" aria-label="Accent colours">
+            <button type="button" class="swatch active" data-accent="#7c5cff" style="--c:#7c5cff" aria-label="Violet"></button>
+            <button type="button" class="swatch" data-accent="#00c2ff" style="--c:#00c2ff" aria-label="Sky"></button>
+            <button type="button" class="swatch" data-accent="#00d9a5" style="--c:#00d9a5" aria-label="Mint"></button>
+            <button type="button" class="swatch" data-accent="#ff7a59" style="--c:#ff7a59" aria-label="Coral"></button>
+            <button type="button" class="swatch" data-accent="#ff4d8d" style="--c:#ff4d8d" aria-label="Pink"></button>
+            <input id="customAccent" type="color" value="#7c5cff" aria-label="Custom accent colour" />
+          </div>
+        </div>
+
+        <label class="field slider-field"><span>Glass blur <output id="blurOut">18px</output></span>
+          <input id="blur" type="range" min="0" max="40" value="18" /></label>
+        <label class="field slider-field"><span>Glass opacity <output id="opacityOut">16%</output></span>
+          <input id="opacity" type="range" min="4" max="45" value="16" /></label>
+        <label class="field slider-field"><span>Corner radius <output id="radiusOut">24px</output></span>
+          <input id="radius" type="range" min="8" max="40" value="24" /></label>
+        <label class="field slider-field"><span>Border glow <output id="glowOut">35%</output></span>
+          <input id="glow" type="range" min="0" max="100" value="35" /></label>
+
+        <div class="field">
+          <span>Before / after</span>
+          <div class="chip-row" role="group" aria-label="Compare">
+            <button type="button" class="chip" data-compare="before">Old design</button>
+            <button type="button" class="chip active" data-compare="after">Glass redesign</button>
+          </div>
+        </div>
+
+        <button id="surprise" class="primary wide" type="button">✦ Generate a fresh look</button>
+      </aside>
+
+      <section class="stage" aria-label="Live preview">
+        <div class="phone" id="phone">
+          <div class="notch"></div>
+          <div class="screen" id="screen">
+            <div class="screen-head">
+              <div>
+                <p id="greeting">Good evening</p>
+                <h3 id="previewName">Aurora Bank</h3>
+              </div>
+              <div class="avatar" aria-hidden="true">S</div>
+            </div>
+            <div class="hero-card glass-card">
+              <p id="heroLabel">Total balance</p>
+              <strong id="heroValue">₹84,250</strong>
+              <span id="heroMeta" class="trend">▲ 12.4% this month</span>
+              <div class="mini-chart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="quick-row" id="quickRow"></div>
+            <div class="list-head"><h4 id="listTitle">Recent activity</h4><span>See all</span></div>
+            <div class="rows" id="rows"></div>
+            <nav class="tabbar glass-card" aria-hidden="true">
+              <span class="active">⌂</span><span>◍</span><span class="fab">＋</span><span>♡</span><span>☰</span>
+            </nav>
+          </div>
+        </div>
+        <p class="stage-note">Live preview — every control updates instantly.</p>
+      </section>
+
+      <aside id="export" class="panel glass export-panel" aria-label="Export CSS">
+        <h2>Export CSS</h2>
+        <p>Drop this into your project to reuse the exact glass style.</p>
+        <pre id="cssOut" tabindex="0"></pre>
+        <button id="copyCss" class="primary wide" type="button">Copy CSS</button>
+        <p id="copyMsg" class="copy-msg" role="status"></p>
+        <div class="tips">
+          <h3>Design tips</h3>
+          <ul>
+            <li>Keep blur between 14–24px for readable text.</li>
+            <li>One accent colour looks cleaner than five.</li>
+            <li>Big radius + soft shadow = premium feel.</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <footer>Built with GlassForge Studio · Sleek, clean, modern glass UI.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
